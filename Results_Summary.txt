@@ -1,0 +1,183 @@
+==============================================================================================================
+1. Dataset tables (pkl/)
+==============================================================================================================
+          dataset   version  segments  utterances  phones  utt:test  utt:train  utt:train_excluded                                                       test labels
+0        l2arctic  original    132250        3599      40       900        101            2598.000                                          (phones) 0:28374, 1:4382
+1        l2arctic       replication      5007         155      39        75         80                   -                                            (phones) 0:2482, 1:363
+2  speechocean762  original     94445        5000      39      4074        926                   -  (utt) 0:7, 1:3, 2:10, 3:199, 4:241, 5:295, 6:366, 7:1117, 8:1836
+3  speechocean762       replication      3021         160      38        80         80                   -          (utt) 0:7, 1:3, 2:10, 3:10, 4:10, 5:10, 6:10, 7:10, 8:10
+4           torgo  original     15622         561      47       406        155                   -                                          (utt) 1:218, 2:82, 3:106
+5           torgo       replication      4330         155      42        75         80                   -                                            (utt) 1:25, 2:25, 3:25
+6        uaspeech  original     66246       14959      39      8370       6589                   -                              (utt) 1:2391, 2:1797, 3:1786, 4:2396
+7        uaspeech       replication      1799         400      39       100        300                   -                                      (utt) 1:25, 2:25, 3:25, 4:25
+
+==============================================================================================================
+2. Feature tables (feats/)
+==============================================================================================================
+                    file  segments  utterances  train segs  test segs   dim layer
+0           l2arctic.melspec      5007         155        2162       2845   128     -
+1              l2arctic.mfcc      5007         155        2162       2845    20     -
+2             l2arctic.wavlm      5007         155        2162       2845  1024    24
+3     speechocean762.melspec      3021         160        1453       1568   128     -
+4        speechocean762.mfcc      3021         160        1453       1568    20     -
+5       speechocean762.wavlm      3021         160        1453       1568  1024    24
+6              torgo.melspec      4330         155        2149       2181   128     -
+7                 torgo.mfcc      4330         155        2149       2181    20     -
+8            torgo.wavlm.L12      4330         155        2149       2181  1024    12
+9            torgo.wavlm.L18      4330         155        2149       2181  1024    18
+10            torgo.wavlm.L6      4330         155        2149       2181  1024     6
+11               torgo.wavlm      4330         155        2149       2181  1024    24
+12          uaspeech.melspec      1799         400        1346        453   128     -
+13             uaspeech.mfcc      1799         400        1346        453    20     -
+14            uaspeech.wavlm      1799         400        1346        453  1024    24
+
+==============================================================================================================
+3. Table 1 - |Kendall tau| per dataset / feature / method   (replication: last WavLM layer; paper: best layer)
+==============================================================================================================
+                               GMM-GoP  NN-GoP  DNN-GoP  MaxLogit-GoP   kNN  oSVM  p-oSVM  MixGoP          best   C min_count vocab
+dataset        feature source                                                                                           
+uaspeech       mfcc    replication       0.375   0.352    0.353         0.385 0.360 0.092   0.032   0.179  MaxLogit-GoP   4        20    27
+                       paper     0.428   0.410    0.361         0.430 0.418 0.107   0.105   0.182  MaxLogit-GoP  32       100     -
+               melspec replication       0.101   0.079    0.126         0.099 0.096 0.125   0.101   0.087       DNN-GoP   4        20    27
+                       paper     0.209   0.172    0.242         0.214 0.101 0.099   0.086   0.039       DNN-GoP  32       100     -
+               wavlm   replication       0.551   0.530    0.486         0.542 0.487 0.294   0.228   0.514       GMM-GoP   4        20    27
+                       paper     0.568   0.568    0.546         0.558 0.606 0.537   0.327   0.623        MixGoP  32       100     -
+torgo          mfcc    replication       0.213   0.187    0.285         0.204 0.112 0.028   0.116   0.104       DNN-GoP   4        20    29
+                       paper     0.406   0.345    0.391         0.406 0.347 0.169   0.105   0.282       GMM-GoP  32       100     -
+               melspec replication       0.329   0.328    0.125         0.329 0.334 0.161   0.149   0.334        MixGoP   4        20    29
+                       paper     0.271   0.262    0.150         0.271 0.287 0.211   0.241   0.196           kNN  32       100     -
+               wavlm   replication       0.545   0.534    0.526         0.532 0.565 0.594   0.489   0.640        MixGoP   4        20    29
+                       paper     0.682   0.681    0.633         0.681 0.703 0.671   0.621   0.707        MixGoP  32       100     -
+speechocean762 mfcc    replication       0.152   0.080    0.189         0.142 0.269 0.306   0.310   0.140        p-oSVM   4        20    28
+                       paper     0.390   0.375    0.255         0.405 0.322 0.202   0.111   0.126  MaxLogit-GoP  32       100     -
+               melspec replication       0.368   0.377    0.030         0.354 0.390 0.369   0.152   0.396        MixGoP   4        20    28
+                       paper     0.214   0.064    0.232         0.229 0.111 0.109   0.071   0.004       DNN-GoP  32       100     -
+               wavlm   replication       0.283   0.272    0.259         0.278 0.305 0.410   0.164   0.367          oSVM   4        20    28
+                       paper     0.535   0.533    0.380         0.534 0.432 0.395   0.173   0.539        MixGoP  32       100     -
+l2arctic       mfcc    replication       0.141   0.141    0.124         0.124 0.056 0.021   0.089   0.085       GMM-GoP   4        20    32
+                       paper     0.136   0.141    0.119         0.119 0.042 0.004   0.034   0.043        NN-GoP  32       100     -
+               melspec replication       0.073   0.058    0.045         0.046 0.033 0.030   0.045   0.014       GMM-GoP   4        20    32
+                       paper     0.049   0.039    0.032         0.032 0.022 0.003   0.027   0.010       GMM-GoP  32       100     -
+               wavlm   replication       0.221   0.256    0.139         0.139 0.142 0.031   0.128   0.169        NN-GoP   4        20    32
+                       paper     0.240   0.269    0.196         0.196 0.189 0.082   0.078   0.182        NN-GoP  32       100     -
+
+Replication minus paper (positive = replication higher):
+                             GMM-GoP  NN-GoP  DNN-GoP  MaxLogit-GoP    kNN   oSVM  p-oSVM  MixGoP
+dataset        feature
+uaspeech       mfcc    -0.053  -0.058   -0.008        -0.045 -0.058 -0.015  -0.073  -0.003
+               melspec -0.108  -0.093   -0.116        -0.115 -0.005  0.026   0.015   0.048
+               wavlm   -0.017  -0.038   -0.060        -0.016 -0.119 -0.243  -0.099  -0.109
+torgo          mfcc    -0.193  -0.158   -0.106        -0.202 -0.235 -0.141   0.011  -0.178
+               melspec 0.058   0.066   -0.025         0.058  0.047 -0.050  -0.092   0.138
+               wavlm   -0.137  -0.147   -0.107        -0.149 -0.138 -0.077  -0.132  -0.067
+speechocean762 mfcc    -0.238  -0.295   -0.066        -0.263 -0.053  0.104   0.199   0.014
+               melspec 0.154   0.313   -0.202         0.125  0.279  0.260   0.081   0.392
+               wavlm   -0.252  -0.261   -0.121        -0.256 -0.127  0.015  -0.009  -0.172
+l2arctic       mfcc    0.005  -0.000    0.005         0.005  0.014  0.017   0.055   0.042
+               melspec 0.024   0.019    0.013         0.014  0.011  0.027   0.018   0.004
+               wavlm   -0.019  -0.013   -0.057        -0.057 -0.047 -0.051   0.050  -0.013
+
+wavlm beats mfcc in 31/32 dataset-method cells
+wavlm beats melspec in 27/32 dataset-method cells
+mfcc beats melspec in 16/32 dataset-method cells
+
+==============================================================================================================
+4. Layer sweep - TORGO / WavLM (Fig. 4, 5): |Kendall tau| per method and ANMI per layer
+==============================================================================================================
+
+       GMM-GoP  NN-GoP  DNN-GoP  MaxLogit-GoP   kNN  oSVM  p-oSVM  MixGoP  ANMI best method
+layer
+6        0.575   0.577    0.548         0.577 0.698 0.476   0.403   0.705 0.735      MixGoP
+12       0.569   0.571    0.598         0.569 0.562 0.516   0.525   0.592 0.769     DNN-GoP
+18       0.584   0.584    0.538         0.581 0.585 0.494   0.354   0.669 0.771      MixGoP
+24       0.545   0.534    0.526         0.532 0.565 0.594   0.489   0.640     -      MixGoP
+
+==============================================================================================================
+5. Number of mixture components - TORGO / WavLM last layer, MixGoP (Table 3)
+==============================================================================================================
+            MixGoP  paper
+components
+1            0.610      -
+2            0.633      -
+4            0.640  0.704
+8            0.644  0.703
+16           0.648  0.706
+32               -  0.713
+
+==============================================================================================================
+6. ANMI on TORGO healthy speech
+==============================================================================================================
+                purity  cluster purity  ANMI paper ANMI source
+     feature
+     wavlm.L6    0.522           0.637 0.735      ~0.72    log
+     wavlm.L12   0.594           0.707 0.769      ~0.77    log
+     wavlm.L18   0.606           0.716 0.771      ~0.78    log
+
+==============================================================================================================
+7. Phoneme attention, WavLM (Fig. 7) - every run found ('uniform' is blank for runs made before the baseline was added)
+==============================================================================================================
+          source         dataset attention (fold mean)  MixGoP (Table 1) paper before -> after
+0  attention.pkl  speechocean762        0.375                  0.385             0.367        0.539 -> 0.543
+1  attention.pkl           torgo        0.638                  0.629             0.640        0.713 -> 0.724
+2  attention.pkl        uaspeech        0.343                  0.256             0.514        0.623 -> 0.637
+
+speechocean762: mean learned weight over folds (uniform = 0.0417, max/min = 1.05)
+  highest: W 0.0426, UW 0.0426, ER 0.0423, EY 0.0423, AE 0.0423
+  lowest:  N 0.0410, D 0.0410, S 0.0409, K 0.0408, IY 0.0405
+
+torgo: mean learned weight over folds (uniform = 0.0345, max/min = 1.05)
+  highest: HH 0.0353, P 0.0350, Z 0.0350, L 0.0350, EY 0.0350
+  lowest:  DH 0.0340, UW 0.0338, N 0.0338, AA 0.0338, D 0.0336
+
+uaspeech: mean learned weight over folds (uniform = 0.2500, max/min = 1.03)
+  highest: AH 0.2524, L 0.2521, R 0.2495, N 0.2461
+  lowest:  AH 0.2524, L 0.2521, R 0.2495, N 0.2461
+
+==============================================================================================================
+8. Kendall tau recomputed from stored per-segment scores (scores/) - cross-check of results.joblib
+==============================================================================================================
+                             GMM-GoP  NN-GoP  DNN-GoP  MaxLogit-GoP   kNN  oSVM  p-oSVM  MixGoP     n        unit matches results.joblib
+     scores file                                                                                                        
+     l2arctic.melspec          0.073   0.058    0.045         0.046 0.033 0.030   0.045   0.014  2845      phones                    yes
+     l2arctic.mfcc             0.141   0.141    0.124         0.124 0.056 0.021   0.089   0.085  2845      phones                    yes
+     l2arctic.wavlm            0.221   0.256    0.139         0.139 0.142 0.031   0.128   0.169  2845      phones                    yes
+     speechocean762.melspec    0.368   0.377    0.030         0.354 0.390 0.369   0.152   0.396    80  utterances                    yes
+     speechocean762.mfcc       0.152   0.080    0.189         0.142 0.269 0.306   0.310   0.140    80  utterances                    yes
+     speechocean762.wavlm      0.283   0.272    0.259         0.278 0.305 0.410   0.164   0.367    80  utterances                    yes
+     torgo.melspec             0.329   0.328    0.125         0.329 0.334 0.161   0.149   0.334    75  utterances                    yes
+     torgo.mfcc                0.213   0.187    0.285         0.204 0.112 0.028   0.116   0.104    75  utterances                    yes
+     torgo.wavlm               0.545   0.534    0.526         0.532 0.565 0.594   0.489   0.640    75  utterances                    yes
+     uaspeech.melspec          0.101   0.079    0.126         0.099 0.096 0.125   0.101   0.087   100  utterances                    yes
+     uaspeech.mfcc             0.375   0.352    0.353         0.385 0.360 0.092   0.032   0.179   100  utterances                    yes
+     uaspeech.wavlm            0.551   0.530    0.486         0.542 0.487 0.294   0.228   0.514   100  utterances                    yes
+
+==============================================================================================================
+9. Phoneme-classifier accuracy per label (from logs). Typical/train labels: 0 for UASpeech & TORGO, 9-10 for speechocean762, 0 = correct for L2-ARCTIC
+==============================================================================================================
+
+uaspeech:
+                         0     1     2     3     4
+uaspeech.melspec 0.577 0.062 0.103 0.064 0.182
+uaspeech.mfcc    0.458 0.053 0.184 0.170 0.253
+uaspeech.wavlm   1.000 0.177 0.322 0.532 0.788
+
+torgo:
+                        0     1     2     3
+torgo.melspec   0.447 0.163 0.125 0.118
+torgo.mfcc      0.349 0.253 0.139 0.138
+torgo.wavlm     1.000 0.842 0.535 0.468
+torgo.wavlm.L12 1.000 0.696 0.336 0.293
+torgo.wavlm.L18 1.000 0.652 0.346 0.298
+torgo.wavlm.L6  1.000 0.625 0.326 0.284
+
+speechocean762:
+                               0     1     2     3     4     5     6     7     8     9    10
+speechocean762.melspec 0.074 0.074 0.070 0.078 0.057 0.108 0.060 0.045 0.118 0.397 0.526
+speechocean762.mfcc    0.102 0.167 0.081 0.091 0.139 0.125 0.086 0.115 0.112 0.164 0.368
+speechocean762.wavlm   0.065 0.037 0.169 0.117 0.108 0.148 0.258 0.145 0.224 1.000 1.000
+
+l2arctic:
+                         0     1
+l2arctic.melspec 0.304 0.078
+l2arctic.mfcc    0.315 0.096
+l2arctic.wavlm   0.910 0.536
