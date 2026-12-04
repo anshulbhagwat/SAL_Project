@@ -18,5 +18,5 @@ for center in km.cluster_centers_:
     ctx = "\n".join(f"{a} {b} AH {c} {d}" for a, b, c, d in
                     ah[["c-2", "c-1", "c1", "c2"]].iloc[idx].itertuples(index=False))
     plt.annotate(ctx, emb[idx].mean(0), fontsize=6, bbox=dict(boxstyle="round", fc="w", alpha=.85))
-plt.title("/AH/ in TORGO healthy, WavLM-Large last layer (toy)")
+plt.title("/AH/ in TORGO healthy, WavLM-Large last layer")
 plt.savefig("fig2_umap_AH.png", dpi=200, bbox_inches="tight")
