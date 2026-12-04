@@ -33,6 +33,7 @@ An utterance's score is the mean of its phone scores. Kendall τ against severit
 #### 3. Dataset
 
 **Datasets and splits.** Training data is typical speech only; test data is atypical speech.
+Since the data is very large (25 GB) and publicly available, I did not upload it and share a link. The checkpoints were also too large (~11) GB but I have uploaded a few here: https://drive.google.com/drive/folders/184lcGkjDsTbBit1FAUcWX_KP1FMY2HwS?usp=sharing
 
 | Dataset        | Type                     | Train                              | Test                   | Label                                   |
 | -------------- | ------------------------ | ---------------------------------- | ---------------------- | --------------------------------------- |
